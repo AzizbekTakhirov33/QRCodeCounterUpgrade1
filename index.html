@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Сканер QR-кодов</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="container">
+    <h1>Сканер QR-кодов</h1>
+
+    <!-- 1) Секция: массовая отметка / загрузка пачки -->
+    <div class="file-upload">
+      <h2>Уже пробитые QR-коды</h2>
+      <textarea id="bulkTextarea" placeholder="Вставьте много кодов: плиткой по 40 ИЛИ по одному коду в строке" rows="8"></textarea>
+      <div class="row">
+        <button id="bulkAdd" type="button">Отметить как отсканированные</button>
+        <button id="exportRemaining" type="button" class="secondary">Скачать оставшиеся (.txt)</button>
+        <button id="exportScanned"  type="button" class="secondary">Скачать отсканированные (.txt)</button>
+        <button id="resetAll"       type="button" class="danger">Сбросить всё</button>
+      </div>
+      <p id="uploadInfo" class="muted"></p>
+      <p id="uploadErrors" class="muted error"></p>
+    </div>
+
+    <!-- 2) Счётчик блоков + листы/поддоны -->
+    <section class="block-counter-out">
+      <h2 class="center">Счётчик блоков</h2>
+
+      <div class="block-controls row">
+        <label class="lbl" for="baselineInput">Было (база):</label>
+        <input type="number" id="baselineInput" value="0" min="0" step="1">
+        <button id="baselineSetCurrent" type="button" class="secondary">= текущим</button>
+
+        <span class="spacer"></span>
+
+        <label class="lbl" for="cycleStartInput">Начать отсчёт с:</label>
+        <input type="number" id="cycleStartInput" value="1" min="1" step="1">
+
+        <span class="spacer"></span>
+
+        <button id="swapOrderBtn" type="button" class="ghost" title="Поменять местами «Сейчас» и «Должно»">↔ Поменять местами</button>
+      </div>
+
+      <div class="block-visual" id="blockVisual">
+        <div class="big-box big-now" id="bigNow">Сейчас: 0</div>
+
+        <div class="cycle-box">
+          <div class="cycle-title">Счёт</div>
+          <div class="cycle-seq" id="cycleSeq"></div>
+        </div>
+
+        <div class="big-box big-target" id="bigTarget">Должно: 6</div>
+      </div>
+
+      <!-- Листы / Поддоны -->
+      <div class="pallet-wrapper">
+        <div class="pallet-block">
+          <div class="pallet-row">
+            <span class="pallet-label">Лист:</span>
+            <span class="pallet-value" id="sheetNow">0</span>
+            <span class="pallet-max">/ 126</span>
+          </div>
+          <div class="pallet-subrow">
+            Всего листов: <span id="sheetTotal">0</span>
+          </div>
+        </div>
+
+        <div class="pallet-block">
+          <div class="pallet-row">
+            <span class="pallet-label">Поддон:</span>
+            <span class="pallet-value" id="palletNow">0</span>
+            <span class="pallet-max">/ 630</span>
+          </div>
+          <div class="pallet-subrow">
+            Всего поддонов: <span id="palletTotal">0</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3) Ввод одиночного QR -->
+    <div class="manual-input">
+      <h2>Ввод одиночного QR-кода</h2>
+      <textarea id="inputData" placeholder="Вставьте один QR (ровно 40 символов). Через 0.3 с отправится." rows="3"></textarea>
+      <button id="scanButton">Отправить отсканированный QR-код</button>
+      <p class="muted">Сканер может “вбрасывать” код в поле — оно само отправится.</p>
+    </div>
+
+    <!-- 4) 3 колонки -->
+    <div class="columns">
+      <div class="column" id="remainingCodes">
+        <h3 id="remainingCount">Оставшиеся QR-коды</h3>
+        <ul id="remainingList"></ul>
+      </div>
+      <div class="column" id="scannedCodes">
+        <h3 id="scannedCount">Отсканированные QR-коды</h3>
+        <ul id="scannedList"></ul>
+      </div>
+      <div class="column" id="duplicatesCodes">
+        <h3 id="duplicateCount">Дубликаты QR-кодов</h3>
+        <ul id="duplicatesList"></ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="list-data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
